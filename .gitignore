@@ -1,0 +1,6 @@
+/artifacts/
+/web-ext-artifacts/
+/extension/.amo-upload-uuid
+/node_modules/
+.env
+.DS_Store
