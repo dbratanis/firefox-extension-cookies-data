@@ -1,22 +1,31 @@
-WEB_EXT = npx --yes web-ext@10.10.0
+WEB_EXT = node_modules/.bin/web-ext
 ARTIFACTS = artifacts
 XPI = $(ARTIFACTS)/CookieSweep.xpi
 
-.PHONY: build test lint run sign clean
+.PHONY: build test audit lint run sign clean sbom
 
 build: test
 	mkdir -p $(ARTIFACTS)
-	cd extension && zip -qX ../$(XPI).tmp manifest.json background.js cookie.svg
+	cd extension && zip -qX - manifest.json background.js cookie.svg > ../$(XPI).tmp
 	mv $(XPI).tmp $(XPI)
 	unzip -tq $(XPI)
+	node scripts/sbom.js $(XPI)
+
+sbom: build
 
 test:
 	node --test tests/*.test.js
 
-lint:
+audit:
+	npm audit --package-lock-only --include=dev --audit-level=low
+
+$(WEB_EXT): package.json package-lock.json
+	npm ci --include=dev --ignore-scripts --no-audit --no-fund
+
+lint: $(WEB_EXT)
 	$(WEB_EXT) lint --source-dir extension --warnings-as-errors
 
-run:
+run: $(WEB_EXT)
 	$(WEB_EXT) run --source-dir extension
 
 sign: SHELL := /bin/bash
@@ -37,4 +46,4 @@ sign: build lint
 	@echo "Check $(ARTIFACTS)/signed/ for the signed XPI."
 
 clean:
-	rm -f $(XPI) $(XPI).tmp
+	rm -f $(XPI) $(XPI).tmp $(ARTIFACTS)/tooling.cdx.json

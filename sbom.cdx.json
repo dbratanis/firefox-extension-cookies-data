@@ -1,0 +1,57 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "Cookie Sweep",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "background.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "881fdee4cefe673b6c3fb7f98ea476d3fcb43cd53046ae13a111c346b42a9731"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "cookie.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a485e89ed15fb68a624657bdc12084243619cfc2715d8b73168259d978e3666"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "manifest.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b00df85b615a231a4a726831f155fbd7258e1cab30d49718eb3730a058371f5a"
+        }
+      ]
+    }
+  ]
+}

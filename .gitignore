@@ -1,6 +1,23 @@
+# Local builds and Mozilla submission state
 /artifacts/
 /web-ext-artifacts/
 /extension/.amo-upload-uuid
+/extension/.web-extension-id
+*.xpi
+*.zip
+
+# Local configuration and credentials
 /node_modules/
 .env
+.env.*
+!.env.example
+.npmrc
+web-ext-config.js
+web-ext-config.cjs
+*.pem
+*.key
+
+# Editor and system files
+.idea/
+.vscode/
 .DS_Store
