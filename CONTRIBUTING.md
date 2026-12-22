@@ -29,12 +29,13 @@ Run `make audit build lint` and then `node scripts/validate-sboms.js`. The [npm 
 
 ### Temporary security overrides
 
-Two dependencies of `web-ext` request older major versions. The [npm overrides](package.json) apply only under the named parent versions. Review them when updating Mozilla tooling.
+Several dependencies of `web-ext` request older major versions. The [npm overrides](package.json) apply only under the named parent versions. Review them when updating Mozilla tooling.
 
 * `cheerio-select@2.1.0` uses `css-what@8.1.0` for [selector handling](https://github.com/advisories/GHSA-4x64-245j-54h4) and [parser](https://github.com/advisories/GHSA-2xp8-p559-r942) and [serializer](https://github.com/advisories/GHSA-9j36-46c5-8qff) fixes.
 * `multimatch@8.0.0` uses `minimatch@11.0.20` for [glob handling](https://github.com/advisories/GHSA-g3hv-75wg-m249) and [escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4) fixes. ESLint keeps its own version.
+* `cheerio@1.2.0` uses `parse5@8.1.1` to fix a [denial of service when parsing malformed HTML](https://github.com/advisories/GHSA-wp8c-jm64-5g84).
 
-Remove each override once the upstream dependency accepts a patched version. Regenerate the lockfile, check `npm ls css-what minimatch` and repeat the audit, lint and packaging checks.
+Remove each override once the upstream dependency accepts a patched version. Regenerate the lockfile, check `npm ls css-what minimatch parse5` and repeat the audit, lint and packaging checks.
 
 ## Pull requests
 

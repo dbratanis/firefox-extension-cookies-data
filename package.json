@@ -14,6 +14,9 @@
     },
     "multimatch@8.0.0": {
       "minimatch": "11.0.20"
+    },
+    "cheerio@1.2.0": {
+      "parse5": "8.1.1"
     }
   }
 }
